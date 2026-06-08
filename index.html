@@ -1,0 +1,187 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#f6fbff">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <title>Jadwal Cuci Harian</title>
+  <meta name="description" content="Pantau pembagian jadwal cuci harian berdasarkan hari, tanggal, gender, dan shift.">
+  <meta name="keywords" content="jadwal cuci, jadwal laundry, jadwal staff laundry, jadwal mingguan, shift pagi, shift malam">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Jadwal Cuci">
+  <meta property="og:title" content="Jadwal Cuci Harian">
+  <meta property="og:description" content="Pantau pembagian jadwal cuci harian berdasarkan hari, tanggal, gender, dan shift.">
+  <meta property="og:image" content="https://i.postimg.cc/dtXxS7Mv/Jadwal-Cuci.png">
+  <meta property="og:image:secure_url" content="https://i.postimg.cc/dtXxS7Mv/Jadwal-Cuci.png">
+  <meta property="og:image:alt" content="Preview Jadwal Cuci Harian">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jadwal Cuci Harian">
+  <meta name="twitter:description" content="Pantau pembagian jadwal cuci harian berdasarkan hari, tanggal, gender, dan shift.">
+  <meta name="twitter:image" content="https://i.postimg.cc/dtXxS7Mv/Jadwal-Cuci.png">
+
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/DwkcX1kk/favicon.png">
+  <link rel="shortcut icon" type="image/png" href="https://i.postimg.cc/DwkcX1kk/favicon.png">
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/DwkcX1kk/favicon.png">
+  <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <script>
+    (() => {
+      const KEY = 'laundry.publicTheme.v10';
+      const map = { page: '--page', accent: '--accent', accent2: '--accent-2', accent3: '--accent-3', wrapper: '--wrapper', morning: '--morning', night: '--night', male: '--male', female: '--female' };
+      const rgbMap = { page: '--page-rgb', accent: '--accent-rgb', accent2: '--accent-2-rgb', accent3: '--accent-3-rgb', wrapper: '--wrapper-rgb', morning: '--morning-rgb', night: '--night-rgb', male: '--male-rgb', female: '--female-rgb' };
+      const contrastMap = { accent: '--accent-contrast', accent2: '--accent-2-contrast', morning: '--morning-contrast', night: '--night-contrast', male: '--male-contrast', female: '--female-contrast' };
+      const isHex = value => /^#[0-9a-f]{6}$/i.test(String(value || '').trim());
+      const rgb = hex => String(hex).slice(1).match(/../g).map(x => parseInt(x, 16)).join(',');
+      const contrast = hex => {
+        const parts = String(hex).slice(1).match(/../g).map(x => parseInt(x, 16) / 255);
+        const lin = parts.map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+        const lum = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+        return lum > 0.58 ? '#0f172a' : '#ffffff';
+      };
+      try {
+        const theme = JSON.parse(localStorage.getItem(KEY) || '{}');
+        Object.keys(map).forEach(key => {
+          const value = String(theme[key] || '').trim().toLowerCase();
+          if (!isHex(value)) return;
+          document.documentElement.style.setProperty(map[key], value);
+          document.documentElement.style.setProperty(rgbMap[key], rgb(value));
+          if (contrastMap[key]) document.documentElement.style.setProperty(contrastMap[key], contrast(value));
+        });
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=flat-main-v10">
+
+  <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Jadwal Cuci Harian",
+    "description": "Aplikasi jadwal cuci harian untuk menampilkan pembagian staff berdasarkan hari, tanggal, gender, dan shift.",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "id-ID",
+    "image": "https://i.postimg.cc/dtXxS7Mv/Jadwal-Cuci.png"
+  }</script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <section class="hero-grid" aria-labelledby="heroTitle">
+        <div class="hero-card" id="heroCard">
+          <figure class="hero-media is-hidden" id="heroMedia" aria-hidden="true">
+            <img id="heroImage" alt="" decoding="async" loading="eager">
+          </figure>
+          <div class="hero-head">
+            <div class="hero-copy">
+              <h1 id="heroTitle">Jadwal Cuci Harian</h1>
+              <p class="hero-text" id="heroSubtitle">Pembagian jadwal cuci harian tersusun rapi berdasarkan hari dan shift.</p>
+              <div class="hero-meta">
+                <span class="pill">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span id="periodLabel">-</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="tools" aria-label="Pencarian jadwal">
+      <div class="search-wrap">
+        <svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/>
+        </svg>
+        <input id="searchInput" class="search" type="search" placeholder="Cari nama, hari, atau tanggal" autocomplete="off">
+      </div>
+    </section>
+
+    <section class="filter-panel" aria-label="Filter jadwal harian">
+      <div class="public-filters">
+        <button class="filter-btn" id="genderFilterBtn" type="button" aria-pressed="false">
+          <span class="filter-main">
+            <span class="icon-box" aria-hidden="true"><svg class="flat-icon" viewBox="0 0 24 24"><path d="M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM15.5 10a3 3 0 1 0 0-6"/><path d="M3.5 20a5 5 0 0 1 10 0M13.5 19.5a4.2 4.2 0 0 1 7-2.8"/></svg></span>
+            <span class="filter-copy"><span>Filter Gender</span><b id="genderFilterValue">Semua</b></span>
+          </span>
+        </button>
+        <button class="filter-btn" id="shiftFilterBtn" type="button" aria-pressed="false">
+          <span class="filter-main">
+            <span class="icon-box" aria-hidden="true"><svg class="flat-icon" viewBox="0 0 24 24"><path d="M12 3.5v4"/><path d="M7 7.5h10l2 4.5H5l2-4.5Z"/><path d="M5 12h14v6.5A1.5 1.5 0 0 1 17.5 20h-11A1.5 1.5 0 0 1 5 18.5V12Z"/><path d="M8 15.5h8"/></svg></span>
+            <span class="filter-copy"><span>Filter Shift</span><b id="shiftFilterValue">Semua</b></span>
+          </span>
+        </button>
+        <button class="filter-btn is-active" id="quotaSortBtn" type="button" aria-pressed="true">
+          <span class="filter-main">
+            <span class="icon-box" aria-hidden="true"><svg class="flat-icon" viewBox="0 0 24 24"><path d="M5 19V5"/><path d="M5 19h14"/><path d="M9 15v-4M13 15V8M17 15v-7"/></svg></span>
+            <span class="filter-copy"><span>Jatah Cuci</span><b id="quotaSortValue">Tertinggi</b></span>
+          </span>
+        </button>
+      </div>
+      <p class="filter-summary" id="filterSummary">Jatah staff diurutkan dari tertinggi ke terendah.</p>
+    </section>
+
+    <section class="table-shell" aria-labelledby="tableTitle">
+      <div class="table-head">
+        <div class="table-title-wrap">
+          <h2 id="tableTitle">Jadwal Harian</h2>
+          <p id="tableHint">Lihat pembagian jadwal cuci berdasarkan hari, tanggal, dan shift.</p>
+        </div>
+        <div class="week-switch" role="tablist" aria-label="Pilih tampilan minggu">
+          <button class="week-tab" id="previousWeekBtn" type="button" role="tab" aria-selected="false" data-week-mode="previous">
+            <span class="icon-box" aria-hidden="true"><svg class="flat-icon" viewBox="0 0 24 24"><path d="M11 6 5 12l6 6"/><path d="M5 12h14"/></svg></span>
+            <span class="week-copy"><span>Minggu Lalu</span><b id="previousWeekRange">-</b></span>
+          </button>
+          <button class="week-tab is-active" id="latestWeekBtn" type="button" role="tab" aria-selected="true" data-week-mode="latest">
+            <span class="icon-box" aria-hidden="true"><svg class="flat-icon" viewBox="0 0 24 24"><path d="M13 6l6 6-6 6"/><path d="M5 12h14"/></svg></span>
+            <span class="week-copy"><span>Terbaru</span><b id="latestWeekRange">-</b></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="scheduleTable" data-visible-cells="4">
+          <thead>
+            <tr>
+              <th class="col-date"><span class="th-label"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v3M17 3.5v3M4.5 9h15"/><path d="M6.5 5h11A2.5 2.5 0 0 1 20 7.5v10A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-10A2.5 2.5 0 0 1 6.5 5Z"/></svg><span>Hari / Tanggal</span></span></th>
+              <th class="col-shift col-morning col-male" data-shift="morning" data-gender="male"><span class="th-label"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v3M5.6 6.1l2.1 2.1M18.4 6.1l-2.1 2.1"/><path d="M7.5 14a4.5 4.5 0 0 1 9 0"/><path d="M4 17.5h16"/></svg><span>Shift Pagi Laki-laki</span></span></th>
+              <th class="col-shift col-morning col-female" data-shift="morning" data-gender="female"><span class="th-label"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v3M5.6 6.1l2.1 2.1M18.4 6.1l-2.1 2.1"/><path d="M7.5 14a4.5 4.5 0 0 1 9 0"/><path d="M4 17.5h16"/></svg><span>Shift Pagi Perempuan</span></span></th>
+              <th class="col-shift col-night col-male" data-shift="night" data-gender="male"><span class="th-label"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15.5A7 7 0 0 1 8.5 6a6.5 6.5 0 1 0 9.5 9.5Z"/></svg><span>Shift Malam Laki-laki</span></span></th>
+              <th class="col-shift col-night col-female" data-shift="night" data-gender="female"><span class="th-label"><svg class="flat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15.5A7 7 0 0 1 8.5 6a6.5 6.5 0 1 0 9.5 9.5Z"/></svg><span>Shift Malam Perempuan</span></span></th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody">
+            <tr>
+              <td colspan="5"><span class="empty">Memuat jadwal…</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="notes-table-panel is-hidden" id="publicNotesPanel" aria-labelledby="publicNotesTitle">
+        <div class="notes-table-head">
+          <div>
+            <h3 id="publicNotesTitle">Keterangan / Catatan</h3>
+            <p>Informasi pemakaian fasilitas bersama.</p>
+          </div>
+        </div>
+        <div class="notes-layout" id="publicNotesBody" aria-label="Keterangan dan catatan jadwal"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/api.config.js?v=flat-main-v10"></script>
+  <script src="assets/js/app.js?v=flat-main-v10"></script>
+</body>
+</html>
